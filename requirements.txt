@@ -1,0 +1,12 @@
+Flask
+Werkzeug
+openai-whisper
+torch
+torchaudio
+transformers
+sentence-transformers
+pydub
+ffmpeg-python
+reportlab
+numpy
+pandas

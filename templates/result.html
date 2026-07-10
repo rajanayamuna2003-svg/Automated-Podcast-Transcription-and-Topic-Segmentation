@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Podcast Analysis Result</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/result.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+
+        <i class="fa-solid fa-podcast"></i>
+
+        <h2>Podcast AI</h2>
+
+    </div>
+
+    <div>
+
+        <a href="{{ url_for('dashboard') }}" class="nav-btn">
+
+            <i class="fa-solid fa-house"></i>
+
+            Dashboard
+
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="nav-btn logout">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+
+        </a>
+
+    </div>
+
+</header>
+
+
+<div class="container">
+
+    <h1>Podcast Analysis Report</h1>
+
+    <!-- Statistics -->
+
+    <div class="stats">
+
+        <div class="card">
+
+            <i class="fa-solid fa-clock"></i>
+
+            <h3>{{ duration }}</h3>
+
+            <p>Duration</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-layer-group"></i>
+
+            <h3>{{ topics|length }}</h3>
+
+            <p>Topics</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-key"></i>
+
+            <h3>{{ keywords|length }}</h3>
+
+            <p>Keywords</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Summary -->
+
+    <div class="section">
+
+        <h2>
+
+            <i class="fa-solid fa-file-lines"></i>
+
+            AI Summary
+
+        </h2>
+
+        <p>
+
+            {{ summary }}
+
+        </p>
+
+    </div>
+
+
+    <!-- Keywords -->
+
+    <div class="section">
+
+        <h2>
+
+            <i class="fa-solid fa-tags"></i>
+
+            Keywords
+
+        </h2>
+
+        <div class="keywords">
+
+            {% for keyword in keywords %}
+
+            <span>
+
+                {{ keyword }}
+
+            </span>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- Topics -->
+
+    <div class="section">
+
+        <h2>
+
+            <i class="fa-solid fa-list"></i>
+
+            Topic Segments
+
+        </h2>
+
+        {% for topic in topics %}
+
+        <div class="topic-card">
+
+            <h3>
+
+                {{ topic.title }}
+
+            </h3>
+
+            <p>
+
+                {{ topic.content }}
+
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- Transcript -->
+
+    <div class="section">
+
+        <h2>
+
+            <i class="fa-solid fa-scroll"></i>
+
+            Full Transcript
+
+        </h2>
+
+        <div class="transcript">
+
+            {{ transcript }}
+
+        </div>
+
+    </div>
+
+
+    <!-- Buttons -->
+
+    <div class="buttons">
+
+        <a
+            href="{{ url_for('download', filename=report) }}"
+            class="download">
+
+            <i class="fa-solid fa-download"></i>
+
+            Download PDF
+
+        </a>
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="new">
+
+            <i class="fa-solid fa-rotate"></i>
+
+            Analyze Another Podcast
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    <p>
+
+        © 2026 Automated Podcast Transcription and Topic Segmentation
+
+    </p>
+
+</footer>
+
+</body>
+
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Podcast Dashboard</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+
+        <div class="logo">
+
+            <i class="fa-solid fa-podcast"></i>
+
+            <h2>Podcast AI</h2>
+
+        </div>
+
+        <div class="user-section">
+
+            <span>
+                <i class="fa-solid fa-user"></i>
+                Welcome Admin
+            </span>
+
+            <a href="{{ url_for('logout') }}" class="logout-btn">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- Main -->
+
+    <main>
+
+        <section class="hero">
+
+            <h1>Automated Podcast Transcription</h1>
+
+            <p>
+                Upload your podcast audio and let AI automatically
+                transcribe, summarize and identify topics.
+            </p>
+
+        </section>
+
+        <!-- Statistics -->
+
+        <section class="stats">
+
+            <div class="card">
+
+                <i class="fa-solid fa-microphone-lines"></i>
+
+                <h3>Speech Recognition</h3>
+
+                <p>Whisper AI</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-layer-group"></i>
+
+                <h3>Topic Detection</h3>
+
+                <p>Automatic Segmentation</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-file-lines"></i>
+
+                <h3>Summary</h3>
+
+                <p>Instant Report</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-download"></i>
+
+                <h3>Download</h3>
+
+                <p>PDF Report</p>
+
+            </div>
+
+        </section>
+
+        <!-- Upload Section -->
+
+        <section class="upload-box">
+
+            <form
+                action="{{ url_for('process') }}"
+                method="POST"
+                enctype="multipart/form-data"
+                id="uploadForm">
+
+                <div class="drop-area" id="dropArea">
+
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                    <h2>Drag & Drop Podcast</h2>
+
+                    <p>or</p>
+
+                    <label for="audioFile" class="browse">
+
+                        Browse Audio
+
+                    </label>
+
+                    <input
+                        type="file"
+                        id="audioFile"
+                        name="audio"
+                        accept=".mp3,.wav,.m4a"
+                        hidden
+                        required>
+
+                    <p class="formats">
+
+                        Supported Formats
+
+                        <strong>MP3</strong> |
+
+                        <strong>WAV</strong> |
+
+                        <strong>M4A</strong>
+
+                    </p>
+
+                </div>
+
+                <!-- File Name -->
+
+                <div id="fileName"></div>
+
+                <!-- Audio Preview -->
+
+                <audio
+                    id="audioPreview"
+                    controls
+                    style="display:none; width:100%; margin-top:20px;">
+                </audio>
+
+                <!-- Progress -->
+
+                <div class="progress-container">
+
+                    <div class="progress-bar" id="progressBar"></div>
+
+                </div>
+
+                <!-- Submit -->
+
+                <button
+                    type="submit"
+                    id="processBtn">
+
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                    Process Podcast
+
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>
+
+            © 2026 Automated Podcast Transcription and Topic Segmentation
+
+        </p>
+
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+
+</html>
